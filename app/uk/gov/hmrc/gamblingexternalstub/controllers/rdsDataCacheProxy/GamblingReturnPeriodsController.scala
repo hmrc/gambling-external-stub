@@ -69,8 +69,14 @@ class GamblingReturnPeriodsController @Inject() (
         case "XGM00000001765" =>
           Ok(Json.toJson(xgm00000001765Model(sanitized)))
 
-        case "XGM00000001764" =>
-          Ok(Json.toJson(xgm00000001762Model(sanitized)))
+        case "XGM00000001771" =>
+          Ok(Json.toJson(xgm00000001771Model(sanitized)))
+
+        case "XGM00000001772" =>
+          Ok(Json.toJson(xgm00000001772Model(sanitized)))
+
+        case "XGM00000001773" =>
+          Ok(Json.toJson(xgm00000001773Model(sanitized)))
 
         case "XGM00000001774" =>
           Ok(Json.toJson(xgm00000001774Model(sanitized)))

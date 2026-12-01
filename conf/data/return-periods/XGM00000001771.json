@@ -1,0 +1,16 @@
+{
+  "mgdRegNumber": "XGM00000001771",
+  "returnPeriodsId": 2,
+  "nstpEndDate1": "20-NOV-21",
+  "nstpEndDate2": "20-FEB-22",
+  "nstpEndDate3": "31-MAY-22",
+  "nstpEndDate4": "31-AUG-22",
+  "nstpEndDate5": "30-NOV-22",
+  "nstpEndDate6": "28-FEB-23",
+  "nstpEndDate7": "31-MAY-23",
+  "nstpEndDate8": "31-AUG-23",
+  "isInLastNstp": "0",
+  "finalPeriodWarning": "0",
+  "hasExistingNstpValues": "1",
+  "systemDate": "2026-10-01"
+}
