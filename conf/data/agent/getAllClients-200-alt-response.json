@@ -19,6 +19,31 @@
       {
         "regNumber": "XVM00000124495",
         "clientName": "Cli Ref NONE"
+      },
+      {
+        "regNumber": "XEM00333333640",
+        "clientName": "Alternate & Special Chars Ltd",
+        "agentOwnRef": "EF303#hash"
+      },
+      {
+        "regNumber": "XEM00444444640",
+        "clientName": "Alternate1 !?£$%^&*()#~@'{}[]-_+=",
+        "agentOwnRef": "EF409%23"
+      },
+      {
+        "regNumber": "XEM00555555640",
+        "clientName": "Alternate2 <>,./\\|`¬|:;",
+        "agentOwnRef": "EF539%23"
+      },
+      {
+        "regNumber": "XEM00666666640",
+        "clientName": "Alternate3 !?£$%^&*()#~@'{}[]-_+=",
+        "agentOwnRef": "EF609%23"
+      },
+      {
+        "regNumber": "XEM00777777640",
+        "clientName": "Alternate4 <>,./\\|`¬|:;",
+        "agentOwnRef": "EF739%23"
       }
     ],
   "totalCount": 2,
