@@ -49,6 +49,11 @@
         "regNumber": "XEM00888888640",
         "clientName": "%   %   %   %   %   lots of percent limited   %   %",
         "agentOwnRef": "EF7-a-&-c(c)"
+      },
+      {
+        "regNumber": "XEM00999999640",
+        "clientName": "&   &   &   &   &   lots of amp limited   &   &",
+        "agentOwnRef": "EF8-a-&-c(c)"
       }
     ],
   "totalCount": 2,
