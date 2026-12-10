@@ -25,15 +25,15 @@ import java.time.LocalDate
 import javax.inject.Inject
 
 class MGDBusinessSearchController @Inject() (
-                                                      cc: ControllerComponents
-                                                    ) extends BackendController(cc) {
+  cc: ControllerComponents
+) extends BackendController(cc) {
 
   def getMGDBusinessSearch(
-                            regime: String,
-                            postCode: String,
-                            pageNo: Int,
-                            pageSize: Int
-                          ): Action[AnyContent] = Action { _ =>
+    regime: String,
+    postCode: String,
+    pageNo: Int,
+    pageSize: Int
+  ): Action[AnyContent] = Action { _ =>
 
     if (!Regime.fromString(regime).contains(Regime.MGD)) {
       BadRequest(

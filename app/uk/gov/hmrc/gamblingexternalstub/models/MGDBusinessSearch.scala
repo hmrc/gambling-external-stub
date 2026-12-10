@@ -22,10 +22,10 @@ import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 
 final case class MGDBusinessSearchItem(
-                                        businessName: Option[String],
-                                        tradingName: Option[String],
-                                        address: Option[String]
-                                      )
+  businessName: Option[String],
+  tradingName: Option[String],
+  address: Option[String]
+)
 
 object MGDBusinessSearchItem {
   implicit val writes: OWrites[MGDBusinessSearchItem] =
@@ -33,10 +33,10 @@ object MGDBusinessSearchItem {
 }
 
 final case class MGDBusinessSearch(
-                                    items: Seq[MGDBusinessSearchItem],
-                                    totalRows: BigDecimal,
-                                    searchDate: Option[LocalDate]
-                                  )
+  items: Seq[MGDBusinessSearchItem],
+  totalRows: BigDecimal,
+  searchDate: Option[LocalDate]
+)
 
 object MGDBusinessSearch {
   private val fmt = DateTimeFormatter.ISO_LOCAL_DATE

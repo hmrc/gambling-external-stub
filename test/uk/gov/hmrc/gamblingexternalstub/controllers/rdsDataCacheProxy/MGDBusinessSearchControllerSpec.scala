@@ -39,9 +39,9 @@ class MGDBusinessSearchControllerSpec extends AnyFreeSpec with Matchers {
 
     "must return BAD_REQUEST for an invalid regime" in {
       val result = controller.getMGDBusinessSearch("INVALID", "SW1A 1AA", 1, 10).apply(FakeRequest())
-      
+
       status(result) mustBe BAD_REQUEST
-      contentAsJson(result) mustBe Json.obj("code"    -> "INVALID_REGIME", "message" -> "regime must be mgd")
+      contentAsJson(result) mustBe Json.obj("code" -> "INVALID_REGIME", "message" -> "regime must be mgd")
     }
 
     "must return BAD_REQUEST for an unsupported regime" in {
@@ -54,14 +54,14 @@ class MGDBusinessSearchControllerSpec extends AnyFreeSpec with Matchers {
       val result = controller.getMGDBusinessSearch("mgd", "SW1A 5AA", 1, 10).apply(FakeRequest())
 
       status(result) mustBe BAD_REQUEST
-      contentAsJson(result) mustBe Json.obj("code"    -> "INVALID_POSTCODE", "message" -> "Invalid Postcode")
+      contentAsJson(result) mustBe Json.obj("code" -> "INVALID_POSTCODE", "message" -> "Invalid Postcode")
     }
 
     "must return NOT_FOUND when no businesses are found" in {
       val result = controller.getMGDBusinessSearch("mgd", "SW1A 2AA", 1, 10).apply(FakeRequest())
 
       status(result) mustBe NOT_FOUND
-      contentAsJson(result) mustBe Json.obj("code"    -> "NOT_FOUND", "message" -> "No registered businesses found for the given postcode")
+      contentAsJson(result) mustBe Json.obj("code" -> "NOT_FOUND", "message" -> "No registered businesses found for the given postcode")
     }
 
     "must return NOT_FOUND for an unknown postcode" in {
@@ -74,7 +74,7 @@ class MGDBusinessSearchControllerSpec extends AnyFreeSpec with Matchers {
       val result = controller.getMGDBusinessSearch("mgd", "SW1A 3AA", 1, 10).apply(FakeRequest())
 
       status(result) mustBe INTERNAL_SERVER_ERROR
-      contentAsJson(result) mustBe Json.obj("code"    -> "UNEXPECTED_ERROR", "message" -> "Unexpected error occurred")
+      contentAsJson(result) mustBe Json.obj("code" -> "UNEXPECTED_ERROR", "message" -> "Unexpected error occurred")
     }
 
     "must return the requested page" in {
@@ -119,7 +119,7 @@ class MGDBusinessSearchControllerSpec extends AnyFreeSpec with Matchers {
       val items = (json \ "items").as[JsArray].value
 
       items.size mustBe 3
-      items.foreach { item =>(item \ "tradingName").toOption mustBe None}
+      items.foreach(item => (item \ "tradingName").toOption mustBe None)
     }
 
     "must return business name, trading name and address" in {
