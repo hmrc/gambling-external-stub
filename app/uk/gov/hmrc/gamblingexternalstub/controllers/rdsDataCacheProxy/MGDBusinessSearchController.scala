@@ -47,14 +47,8 @@ class MGDBusinessSearchController @Inject() (
 
       val statusCode = postcode match {
         case "SW1A 5AA" => 400
-        case "SW1A 2AA" => 404
         case "SW1A 3AA" => 500
-        case "SW1A 1AA" => 200
-        case "SW1A 4AA" => 200
-        case "G1 1AA"   => 200
-        case "G5 8NP"   => 200
-        case "S1 1SS"   => 200
-        case _          => 404
+        case _ => 200
       }
 
       statusCode match {
@@ -64,14 +58,6 @@ class MGDBusinessSearchController @Inject() (
             Json.obj(
               "code"    -> "INVALID_POSTCODE",
               "message" -> "Invalid Postcode"
-            )
-          )
-
-        case 404 =>
-          NotFound(
-            Json.obj(
-              "code"    -> "NOT_FOUND",
-              "message" -> "No registered businesses found for the given postcode"
             )
           )
 

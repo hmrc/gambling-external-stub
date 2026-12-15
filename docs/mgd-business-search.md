@@ -61,17 +61,15 @@ of records returned by the stub.
 | Postcode    | Status | Total records | Description                |
 |-------------|--------|---------------|----------------------------|
 | `SW1A 1AA`  | 200    | 26            | Multiple pages             |
-| `SW1A 2AA`  | 404    | n/a           | No registered businesses   |
+| `SW1A 2AA`  | 200    | 0             | No registered businesses   |
 | `SW1A 3AA`  | 500    | n/a           | Unexpected error           |
 | `SW1A 4AA`  | 200    | 3             | Missing trading names      |
 | `SW1A 5AA`  | 400    | n/a           | Invalid postcode response  |
 | `G1 1AA`    | 200    | 25            | Multiple pages             |
 | `G5 8NP`    | 200    | 3             | Single page                |
 | `S1 1SS`    | 200    | 6             | Small result set           |
-| Other       | 404    | n/a           | No registered businesses   |
-
-The response returns a paginated slice based on `pageNo` and
-`pageSize`.
+| Other       | 200    | 0             | No registered businesses   |
+The response returns a paginated slice based on `pageNo` and`pageSize`.
 
 `SW1A 5AA` simulates an invalid postcode error response, even though
 the postcode itself has a valid format.
@@ -165,7 +163,7 @@ Response:
 
 ---
 
-### 404 - No registered businesses found
+### 200 - No registered businesses found
 
 Request:
 
@@ -176,15 +174,21 @@ GET /gambling/registered-business/mgd/SW1A%202AA
 Response:
 
 ```
-404 NOT_FOUND
+200 OK
 ```
 
 ```json
 {
-  "code": "NOT_FOUND",
-  "message": "No registered businesses found for the given postcode"
+  "items": [],
+  "totalRows": 0,
+  "searchDate": "2026-12-10"
 }
 ```
+
+A postcode with no matching registered businesses returns
+`200 OK` with an empty `items` array and `totalRows` equal to 0.
+
+---
 
 ---
 
@@ -392,7 +396,7 @@ Response:
 
 An out-of-range page returns an empty `items` array while retaining the total number of matching records.
 
-An unknown postcode returns `404 NOT_FOUND` instead.
+An unknown postCode returns `200 OK` with an empty`items` array and `totalRows` equal to 0.
 
 The `searchDate` values shown in the response examples are illustrative.
 
