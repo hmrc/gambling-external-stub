@@ -48,7 +48,7 @@ class MGDBusinessSearchController @Inject() (
       val statusCode = postcode match {
         case "SW1A 5AA" => 400
         case "SW1A 3AA" => 500
-        case _ => 200
+        case _          => 200
       }
 
       statusCode match {
