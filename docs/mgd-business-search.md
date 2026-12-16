@@ -71,8 +71,7 @@ of records returned by the stub.
 | Other       | 200    | 0             | No registered businesses   |
 The response returns a paginated slice based on `pageNo` and`pageSize`.
 
-`SW1A 5AA` simulates an invalid postcode error response, even though
-the postcode itself has a valid format.
+`SW1A 5AA` simulates an invalid postcode error response, even though the postcode itself has a valid format.
 
 Spaces in postcodes must be URL encoded as `%20`.
 
