@@ -57,17 +57,21 @@ class MGDBusinessSearchControllerSpec extends AnyFreeSpec with Matchers {
       contentAsJson(result) mustBe Json.obj("code" -> "INVALID_POSTCODE", "message" -> "Invalid Postcode")
     }
 
-    "must return NOT_FOUND when no businesses are found" in {
+    "must return OK with empty results when no businesses are found" in {
       val result = controller.getMGDBusinessSearch("mgd", "SW1A 2AA", 1, 10).apply(FakeRequest())
-
-      status(result) mustBe NOT_FOUND
-      contentAsJson(result) mustBe Json.obj("code" -> "NOT_FOUND", "message" -> "No registered businesses found for the given postcode")
+      status(result) mustBe OK
+      val json = contentAsJson(result)
+      (json \ "items").as[JsArray].value mustBe empty
+      (json \ "totalRows").as[Int] mustBe 0
     }
 
-    "must return NOT_FOUND for an unknown postcode" in {
+    "must return OK with empty results for an unknown postcode" in {
       val result = controller.getMGDBusinessSearch("mgd", "ZZ1 1ZZ", 1, 10).apply(FakeRequest())
+      status(result) mustBe OK
 
-      status(result) mustBe NOT_FOUND
+      val json = contentAsJson(result)
+      (json \ "items").as[JsArray].value mustBe empty
+      (json \ "totalRows").as[Int] mustBe 0
     }
 
     "must return INTERNAL_SERVER_ERROR for an unexpected error" in {
